@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>श्री गणेशोत्सव सोहळा | गणपती बाप्पा मोरया</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF3E2;
+    --ivory-2:#F5E9D0;
+    --maroon:#6E1423;
+    --maroon-deep:#4A0D18;
+    --gold:#C9932E;
+    --gold-light:#E8C468;
+    --vermilion:#C1440E;
+    --peacock:#1F4E3D;
+    --ink:#2B1810;
+    --shadow: 0 20px 50px rgba(74,13,24,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Mukta', sans-serif;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden; height:100vh;}
+  h1,h2,h3,.display{
+    font-family:'Tiro Devanagari Marathi', serif;
+    font-weight:400;
+    line-height:1.3;
+  }
+  a{text-decoration:none; color:inherit;}
+  ::selection{background:var(--gold-light); color:var(--maroon-deep);}
+
+  .paisley-bg{
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(201,147,46,0.08) 0, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(110,20,35,0.06) 0, transparent 40%);
+  }
+
+  /* ===== Entrance Gate ===== */
+  .gate-overlay{ position:fixed; inset:0; z-index:999; display:flex; }
+  .gate-panel{
+    width:50%; height:100%;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,147,46,0.06) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 90px rgba(0,0,0,0.45);
+    transition: transform 1.15s cubic-bezier(.77,0,.18,1), opacity 1.15s ease;
+    position:relative;
+  }
+  .gate-panel.left{ border-right:3px solid var(--gold); transform-origin:left center;}
+  .gate-panel.right{ border-left:3px solid var(--gold); transform-origin:right center;}
+  .gate-panel::before{
+    content:''; position:absolute; inset:14px;
+    border:2px solid rgba(201,147,46,0.55); border-radius:10px;
+  }
+  .gate-carving{
+    font-size:clamp(3rem,10vw,5rem); color:var(--gold-light);
+    animation:gatePulse 2.2s ease-in-out infinite;
+    filter:drop-shadow(0 0 18px rgba(232,196,104,0.35));
+  }
+  @keyframes gatePulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+  .gate-center-text{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    color:var(--gold-light); font-family:'Tiro Devanagari Marathi', serif;
+    font-size:clamp(1.3rem,3.4vw,2rem); text-align:center; z-index:2;
+    transition:opacity .5s ease; letter-spacing:.05em;
+    text-shadow:0 4px 18px rgba(0,0,0,0.5);
+  }
+  .gate-overlay.opening .gate-panel.left{ transform:translateX(-100%); }
+  .gate-overlay.opening .gate-panel.right{ transform:translateX(100%); }
+  .gate-overlay.opening .gate-center-text{ opacity:0; }
+
+  /* ===== Floating lotus ===== */
+  .lotus-field{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+  .lotus{
+    position:absolute; bottom:-50px; font-size:1.7rem; opacity:0;
+    animation-name:floatUp; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    8%{ opacity:.6; }
+    50%{ transform:translateY(-55vh) translateX(18px) rotate(12deg); }
+    92%{ opacity:.55; }
+    100%{ transform:translateY(-108vh) translateX(-14px) rotate(-10deg); opacity:0; }
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 6vw;
+    background:rgba(251,243,226,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(110,20,35,0.15);
+  }
+  .brand{
+    font-family:'Tiro Devanagari Marathi', serif;
+    font-size:1.4rem; color:var(--maroon);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand span{color:var(--vermilion);}
+  .nav-links{display:flex; gap:2rem; font-size:0.95rem; font-weight:600;}
+  .nav-links a{color:var(--maroon-deep); position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--gold); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none; font-size:1.6rem; color:var(--maroon); background:none; border:none; cursor:pointer;}
+
+  @media(max-width:760px){
+    .nav-links{
+      position:fixed; top:64px; right:0; left:0;
+      background:var(--ivory); flex-direction:column; gap:0;
+      padding:0; max-height:0; overflow:hidden; transition:max-height .35s ease;
+      border-bottom:1px solid rgba(110,20,35,0.15);
+    }
+    .nav-links.open{max-height:340px; padding:10px 0;}
+    .nav-links a{padding:12px 6vw; display:block;}
+    .nav-toggle{display:block;}
+  }
+
+  .toran{width:100%; display:block; line-height:0;}
+  .toran svg{width:100%; height:auto; display:block;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative; padding:70px 6vw 90px; text-align:center;
+    background:
+      linear-gradient(180deg, rgba(251,243,226,0) 0%, rgba(251,243,226,0.4) 70%, var(--ivory) 100%),
+      linear-gradient(160deg, #FCF0D8 0%, #F6E2BA 100%);
+  }
+  .hero .om{
+    font-size:2.4rem; color:var(--vermilion); display:block; margin-bottom:6px;
+    animation:pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ text-shadow:0 0 0 rgba(193,68,14,0);}
+    50%{ text-shadow:0 0 22px rgba(193,68,14,0.45);}
+  }
+  .hero .eyebrow{
+    letter-spacing:0.35em; text-transform:uppercase; font-size:0.72rem;
+    color:var(--gold); font-weight:700; margin-bottom:14px;
+  }
+  .hero h1{ font-size:clamp(2.4rem, 6vw, 4.2rem); color:var(--maroon-deep); margin-bottom:10px; }
+  .hero .tagline{
+    font-size:clamp(1rem, 2vw, 1.25rem); color:var(--maroon);
+    max-width:600px; margin:0 auto 36px; font-weight:500;
+  }
+  .hero-image-wrap{ position:relative; max-width:420px; margin:0 auto 40px; }
+  .hero-image-wrap img{
+    width:100%; border-radius:16px 16px 90px 90px/16px 16px 60px 60px;
+    box-shadow:var(--shadow); border:6px solid var(--ivory);
+    outline:2px solid var(--gold); outline-offset:-6px;
+  }
+  .diya{ position:absolute; font-size:1.8rem; animation:flicker 2.4s ease-in-out infinite; }
+  .diya.left{ left:-30px; top:20%; animation-delay:.4s;}
+  .diya.right{ right:-30px; bottom:15%; }
+  @keyframes flicker{
+    0%,100%{opacity:1; transform:scale(1) rotate(-2deg);}
+    50%{opacity:.65; transform:scale(1.08) rotate(2deg);}
+  }
+  .scroll-cue{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--maroon); color:var(--ivory);
+    padding:12px 26px; border-radius:999px; font-weight:600; font-size:0.95rem;
+    box-shadow:var(--shadow); transition:transform .25s ease, background .25s ease;
+  }
+  .scroll-cue:hover{ transform:translateY(-3px); background:var(--vermilion); }
+
+  section{padding:90px 6vw; position:relative;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 50px;}
+  .section-head .eyebrow{
+    letter-spacing:0.3em; text-transform:uppercase; font-size:0.7rem;
+    color:var(--gold); font-weight:700; margin-bottom:10px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.8rem,4vw,2.6rem); color:var(--maroon-deep); }
+  .section-head p{ margin-top:14px; color:#5a4132; font-size:1.02rem; line-height:1.7;}
+
+  .invite-card{
+    max-width:760px; margin:0 auto;
+    background:linear-gradient(160deg, #ffffff 0%, var(--ivory-2) 100%);
+    border-radius:22px; box-shadow:var(--shadow); padding:46px 6vw;
+    position:relative; border:1px solid rgba(201,147,46,0.35);
+  }
+  .invite-card::before{
+    content:'ॐ'; position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+    background:var(--vermilion); color:var(--ivory);
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; box-shadow:var(--shadow);
+  }
+  .invite-card h3{ text-align:center; color:var(--maroon); font-size:1.6rem; margin:14px 0 26px;}
+  .details-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  @media(max-width:600px){ .details-grid{grid-template-columns:1fr;} }
+  .detail{ background:var(--ivory); border-radius:14px; padding:20px; border-left:4px solid var(--gold); }
+  .detail .label{ font-size:.78rem; letter-spacing:.08em; color:var(--gold); font-weight:700; margin-bottom:6px; text-transform:uppercase;}
+  .detail .value{ font-size:1.15rem; font-weight:600; color:var(--maroon-deep);}
+  .map-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px;
+    color:var(--vermilion); font-weight:700; font-size:.92rem; border-bottom:1px solid var(--vermilion);
+  }
+  .invite-note{ text-align:center; margin-top:30px; color:#6b4a35; font-size:.95rem; font-style:italic; }
+
+  .about-grid{ max-width:920px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  @media(max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-card{
+    background:#fff; border-radius:18px; padding:30px 24px; text-align:center;
+    box-shadow:0 10px 30px rgba(74,13,24,0.08); border-top:4px solid var(--peacock);
+  }
+  .about-card .icon{font-size:2.2rem; margin-bottom:14px; display:block;}
+  .about-card h3{font-size:1.2rem; color:var(--maroon-deep); margin-bottom:10px;}
+  .about-card p{font-size:.94rem; color:#5a4132; line-height:1.65;}
+
+  .timeline{max-width:680px; margin:0 auto; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; left:26px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(180deg, var(--gold) 0 8px, transparent 8px 14px);
+  }
+  .t-item{ position:relative; padding-left:70px; margin-bottom:36px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-dot{
+    position:absolute; left:8px; top:0; width:38px; height:38px; border-radius:50%;
+    background:var(--maroon); color:var(--ivory); display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem; box-shadow:var(--shadow);
+  }
+  .t-item h4{ color:var(--maroon-deep); font-size:1.1rem; margin-bottom:4px;}
+  .t-item .time{ color:var(--gold); font-weight:700; font-size:.85rem; letter-spacing:.05em;}
+  .t-item p{ color:#5a4132; font-size:.95rem; margin-top:6px;}
+
+  .aarti-card{
+    max-width:680px; margin:0 auto;
+    background:linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+    color:var(--ivory); border-radius:22px; padding:42px 6vw;
+    box-shadow:var(--shadow); text-align:center; position:relative; overflow:hidden;
+  }
+  .aarti-card::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 20% 10%, rgba(201,147,46,0.25), transparent 45%);
+    pointer-events:none;
+  }
+  .aarti-card h3{ font-size:1.5rem; color:var(--gold-light); margin-bottom:6px;}
+  .aarti-card .sub{ font-size:.95rem; opacity:.85; margin-bottom:26px;}
+  .aarti-note{margin-top:22px; font-size:.85rem; opacity:.8; line-height:1.6;}
+  #yt-player-box{ position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
+
+  /* ===== Floating sound toggle ===== */
+  .sound-toggle{
+    position:fixed; right:22px; bottom:22px; z-index:200;
+    width:52px; height:52px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--maroon); color:var(--gold-light); font-size:1.35rem;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow); transition:transform .25s ease, background .25s ease;
+  }
+  .sound-toggle:hover{ transform:translateY(-3px) scale(1.06); background:var(--vermilion); }
+  .sound-toggle.playing{ animation:soundPulse 2.4s ease-in-out infinite; }
+  @keyframes soundPulse{
+    0%,100%{ box-shadow:var(--shadow), 0 0 0 0 rgba(232,196,104,0.35); }
+    50%{ box-shadow:var(--shadow), 0 0 0 10px rgba(232,196,104,0); }
+  }
+  @media(max-width:600px){ .sound-toggle{ right:16px; bottom:16px; width:46px; height:46px; font-size:1.15rem; } }
+
+  .gallery{ max-width:1040px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media(max-width:760px){ .gallery{grid-template-columns:1fr;} }
+  .gallery img{
+    width:100%; height:280px; object-fit:cover; border-radius:16px;
+    box-shadow:0 12px 26px rgba(74,13,24,0.15); transition:transform .35s ease;
+  }
+  .gallery a{display:block; overflow:hidden; border-radius:16px;}
+  .gallery img:hover{transform:scale(1.06);}
+
+  footer{ background:var(--maroon-deep); color:var(--ivory); text-align:center; padding:60px 6vw 40px; }
+  footer .om-big{font-size:2rem; color:var(--gold-light); margin-bottom:10px; display:block;}
+  footer h3{font-size:1.6rem; color:var(--gold-light); margin-bottom:10px;}
+  footer p{opacity:.85; font-size:.92rem; max-width:520px; margin:0 auto;}
+  footer .fine{margin-top:28px; font-size:.78rem; opacity:.55;}
+</style>
+</head>
+<body class="paisley-bg locked">
+
+<!-- ===== Entrance Gate ===== -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-panel left"><div class="gate-carving">ॐ</div></div>
+  <div class="gate-panel right"><div class="gate-carving">🐘</div></div>
+  <div class="gate-center-text">|| श्री गणेशाय नमः ||<br>स्वागत आहे</div>
+</div>
+
+<!-- ===== Floating lotus ===== -->
+<div class="lotus-field" id="lotusField" aria-hidden="true"></div>
+
+<button class="sound-toggle" id="soundToggle" aria-label="आवाज सुरू/बंद करा">🔇</button>
+
+<nav>
+  <div class="brand">🐘 <span>श्री</span> गणेशोत्सव</div>
+  <button class="nav-toggle" id="navToggle" aria-label="मेनू उघडा">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#invite">आमंत्रण</a>
+    <a href="#about">महत्त्व</a>
+    <a href="#schedule">वेळापत्रक</a>
+    <a href="#aarti">आरती</a>
+    <a href="#gallery">गॅलरी</a>
+  </div>
+</nav>
+
+<div class="toran" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,6 Q600,90 1200,6" stroke="#8a6a2f" stroke-width="3" fill="none"/>
+    <g id="leaves"></g>
+    <g id="marigolds"></g>
+  </svg>
+</div>
+
+<section class="hero">
+  <span class="om">ॐ</span>
+  <div class="eyebrow">श्री गणेश चतुर्थी सोहळा</div>
+  <h1>गणपती बाप्पा मोरया!</h1>
+  <p class="tagline">विघ्नहर्त्या, बुद्धीच्या दात्या श्री गणेशाच्या आगमनाचा उत्सव आपल्या कुटुंबासह साजरा करण्यासाठी आपणास मनःपूर्वक आमंत्रण.</p>
+
+  <div class="hero-image-wrap">
+    <span class="diya left">🪔</span>
+    <img src="https://images.pexels.com/photos/17916735/pexels-photo-17916735.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200" alt="सुंदर सजवलेली श्री गणेशाची मूर्ती">
+    <span class="diya right">🪔</span>
+  </div>
+
+  <a href="#invite" class="scroll-cue">तपशील पहा ↓</a>
+</section>
+
+<section id="invite">
+  <div class="section-head">
+    <span class="eyebrow">आमंत्रण</span>
+    <h2>सप्रेम आमंत्रण</h2>
+    <p>आपल्या घरी गणपती बाप्पाच्या स्थापनेसाठी आणि दर्शनासाठी संपूर्ण कुटुंबासह आपले मनःपूर्वक स्वागत आहे.</p>
+  </div>
+
+  <div class="invite-card">
+    <h3>श्री गणेश स्थापना सोहळा</h3>
+    <div class="details-grid">
+      <div class="detail">
+        <div class="label">दिनांक</div>
+        <div class="value">१४ सप्टेंबर २०२६, सोमवार</div>
+      </div>
+      <div class="detail">
+        <div class="label">मुहूर्त</div>
+        <div class="value">सकाळी ११:०० ते दुपारी १:३० (मध्यान्ह काळ)</div>
+      </div>
+      <div class="detail">
+        <div class="label">आरतीची वेळ</div>
+        <div class="value">सायंकाळी ७:०० वाजता</div>
+      </div>
+      <div class="detail">
+        <div class="label">स्थळ</div>
+        <div class="value">आमचे निवासस्थान</div>
+        <a class="map-link" href="https://maps.app.goo.gl/D7hTCoSUeackMCny5?g_st=ac" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+      </div>
+    </div>
+    <p class="invite-note">बाप्पाला घरी घेऊन येताना या मंगल क्षणाचे साक्षीदार व्हा.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="eyebrow">महत्त्व</span>
+    <h2>गणेश चतुर्थीचे महत्त्व</h2>
+    <p>बुद्धी, समृद्धी आणि नव्या सुरुवातीची देवता असलेल्या श्री गणेशाचा हा उत्सव संपूर्ण महाराष्ट्रात मोठ्या उत्साहात साजरा होतो.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <span class="icon">🕉️</span>
+      <h3>आध्यात्मिक महत्त्व</h3>
+      <p>प्रत्येक शुभ कार्याची सुरुवात प्रथम श्री गणेशाच्या पूजनाने होते. तो विघ्नहर्ता आणि सिद्धिविनायक मानला जातो.</p>
+    </div>
+    <div class="about-card">
+      <span class="icon">🎊</span>
+      <h3>सामाजिक एकता</h3>
+      <p>लोकमान्य टिळकांनी सुरू केलेला हा सार्वजनिक उत्सव समाजाला एकत्र आणणारा आणि आनंद वाटणारा सोहळा बनला आहे.</p>
+    </div>
+    <div class="about-card">
+      <span class="icon">🍬</span>
+      <h3>परंपरा आणि नैवेद्य</h3>
+      <p>मोदक, लाडू आणि विविध पारंपरिक पदार्थांचा नैवेद्य दाखवून बाप्पाची मनोभावे पूजा केली जाते.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="section-head">
+    <span class="eyebrow">वेळापत्रक</span>
+    <h2>उत्सवाचे वेळापत्रक</h2>
+    <p>दहा दिवसांच्या या उत्सवातील ठळक क्षण खालीलप्रमाणे.</p>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot">🐘</div>
+      <h4>श्री गणेश स्थापना</h4>
+      <div class="time">दिवस १ — १४ सप्टेंबर</div>
+      <p>घरोघरी बाप्पाच्या मूर्तीची प्राणप्रतिष्ठा आणि पहिली आरती.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">🪔</div>
+      <h4>रोजची आरती व नैवेद्य</h4>
+      <div class="time">दररोज सायंकाळी ७:००</div>
+      <p>कुटुंब आणि पाहुण्यांसह एकत्र आरती, भजन आणि मोदकांचा नैवेद्य.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">🎶</div>
+      <h4>सांस्कृतिक संध्या</h4>
+      <div class="time">दिवस ५</div>
+      <p>भजन, गाणी आणि लहान मुलांचे सांस्कृतिक कार्यक्रम.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">🌊</div>
+      <h4>विसर्जन मिरवणूक</h4>
+      <div class="time">अनंत चतुर्दशी — २५ सप्टेंबर</div>
+      <p>ढोल-ताशांच्या गजरात "गणपती बाप्पा मोरया, पुढच्या वर्षी लवकर या" म्हणत निरोप.</p>
+    </div>
+  </div>
+</section>
+
+<section id="aarti">
+  <div class="section-head">
+    <span class="eyebrow">आरती</span>
+    <p>संपूर्ण संकेतस्थळावर हे भक्तिगीत आपोआप पार्श्वसंगीत म्हणून सुरू राहील.</p>
+  </div>
+  <div class="aarti-card">
+    <h3>वक्रतुंड महाकाय — गणेश मंत्र</h3>
+    <div class="sub">भक्तिगीत</div>
+    <div id="yt-player-box"><div id="yt-player"></div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-head">
+    <span class="eyebrow">गॅलरी</span>
+    <h2>बाप्पाचे रूप</h2>
+    <p>सोहळ्यापूर्वीची एक छोटीशी झलक.</p>
+  </div>
+  <div class="gallery">
+    <a href="https://www.pexels.com/photo/mumbai-ganesh-chaturthi-2023-18057889/" target="_blank" rel="noopener">
+      <img src="https://images.pexels.com/photos/18057889/pexels-photo-18057889.jpeg?auto=compress&cs=tinysrgb&h=750&fit=crop&w=1200" alt="सजवलेली गणेश मूर्ती">
+    </a>
+    <a href="https://www.pexels.com/photo/close-up-photo-of-ganesh-chaturthi-god-13737998/" target="_blank" rel="noopener">
+      <img src="https://images.pexels.com/photos/13737998/pexels-photo-13737998.jpeg?auto=compress&cs=tinysrgb&h=750&fit=crop&w=1200" alt="गणेश मूर्तीचे जवळून दर्शन">
+    </a>
+    <a href="https://www.pexels.com/photo/a-beautiful-idol-of-lord-ganesha-during-ganesh-chaturthi-2023-in-mumbai-19853819/" target="_blank" rel="noopener">
+      <img src="https://images.pexels.com/photos/19853819/pexels-photo-19853819.jpeg?auto=compress&cs=tinysrgb&h=750&fit=crop&w=1200" alt="मुंबईतील गणेशोत्सव मूर्ती">
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="om-big">ॐ गं गणपतये नमः ॐ</span>
+  <h3>गणपती बाप्पा मोरया!</h3>
+  <p>श्री गणेशाच्या कृपेने आपल्या सर्वांच्या जीवनात सुख, समृद्धी आणि यश लाभो. या मंगल सोहळ्यात सामील झाल्याबद्दल धन्यवाद.</p>
+  <p class="fine">© २०२६ — प्रेमाने बनवलेले 🙏</p>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  (function(){
+    const ns='http://www.w3.org/2000/svg';
+    const leavesG=document.getElementById('leaves');
+    const marigoldsG=document.getElementById('marigolds');
+    const colorsLeaf=['#2F5233','#3B6B3F'];
+    const colorsGold=['#C9932E','#E8C468','#C1440E'];
+    for(let i=0;i<34;i++){
+      const t=i/33;
+      const x=t*1200;
+      const y=6+84*4*t*(1-t);
+      const leaf=document.createElementNS(ns,'path');
+      const w=14,h=20;
+      leaf.setAttribute('d',`M${x},${y} q${w/2},-${h} ${w},0 q-${w/2},${h} -${w},0 z`);
+      leaf.setAttribute('fill',colorsLeaf[i%2]);
+      leaf.setAttribute('transform',`rotate(${(t*180-90)/2} ${x} ${y})`);
+      leavesG.appendChild(leaf);
+      if(i%3===0){
+        const c=document.createElementNS(ns,'circle');
+        c.setAttribute('cx',x); c.setAttribute('cy',y+10); c.setAttribute('r',5);
+        c.setAttribute('fill',colorsGold[(i/3)%3]);
+        marigoldsG.appendChild(c);
+      }
+    }
+  })();
+
+  document.getElementById('navToggle').addEventListener('click',function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  (function(){
+    const field=document.getElementById('lotusField');
+    const count=10;
+    for(let i=0;i<count;i++){
+      const l=document.createElement('span');
+      l.className='lotus';
+      l.textContent='🪷';
+      l.style.left=(Math.random()*94+2)+'vw';
+      const duration=(10+Math.random()*10).toFixed(1)+'s';
+      const delay=(-(Math.random()*20)).toFixed(1)+'s';
+      l.style.animationDuration=duration;
+      l.style.animationDelay=delay;
+      l.style.fontSize=(1.2+Math.random()*1.2).toFixed(1)+'rem';
+      field.appendChild(l);
+    }
+  })();
+
+  let gateOpened=false;
+
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      const overlay=document.getElementById('gateOverlay');
+      overlay.classList.add('opening');
+      document.body.classList.remove('locked');
+      gateOpened=true;
+      tryAutoplay();
+      setTimeout(()=>{ overlay.style.display='none'; }, 1300);
+    }, 900);
+  });
+
+  let ytPlayer, ytReady=false, isMuted=true;
+  const soundToggle=document.getElementById('soundToggle');
+
+  function tryAutoplay(){
+    if(ytReady && ytPlayer && gateOpened){
+      ytPlayer.mute();
+      ytPlayer.playVideo();
+    }
+  }
+
+  function onYouTubeIframeAPIReady(){
+    ytPlayer = new YT.Player('yt-player', {
+      height:'1', width:'1', videoId:'jlFeEfY4cK8',
+      playerVars:{ autoplay:1, mute:1, controls:0, loop:1, playlist:'jlFeEfY4cK8', modestbranding:1, playsinline:1 },
+      events:{
+        onReady:function(){ ytReady=true; tryAutoplay(); },
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.PLAYING){ soundToggle.classList.add('playing'); }
+          if(e.data===YT.PlayerState.PAUSED || e.data===YT.PlayerState.ENDED){ soundToggle.classList.remove('playing'); }
+        }
+      }
+    });
+  }
+
+  soundToggle.addEventListener('click', function(){
+    if(!ytReady || !ytPlayer){ return; }
+    if(isMuted){
+      ytPlayer.unMute();
+      ytPlayer.playVideo();
+      isMuted=false;
+      soundToggle.textContent='🔊';
+    } else {
+      ytPlayer.mute();
+      isMuted=true;
+      soundToggle.textContent='🔇';
+    }
+  });
+</script>
+
+</body>
+</html>
